@@ -6,7 +6,7 @@ O ParkinsonTrack é uma API feita em Django e Django REST Framework para acompan
 
 Os dados usados no projeto são fictícios, e a escala de 0 a 4 é só uma simplificação para fins didáticos.
 
-## O que a API vai ter
+## O que a API tem
 
 - Login por token
 - Cadastro de profissionais (feito pelo administrador)
@@ -46,8 +46,13 @@ Todos começam com `/api/v1/`:
 - `pacientes/{id}/resumo/` - média dos indicadores
 - `avaliacoes/`
 
-## Situação
+## Onde está publicado
 
-Projeto em andamento. O deploy vai ser feito no Render e o link será colocado aqui.
+A API está no Render: https://parkinsontrack.onrender.com
+
+- Login dos profissionais: https://parkinsontrack.onrender.com/api-auth/login/
+- Painel do administrador: https://parkinsontrack.onrender.com/admin/
+
+Como está no plano gratuito, o primeiro acesso depois de um tempo parado pode demorar uns 50 segundos.
 
 Feito por Thalisson Henrique Franco Cardoso.

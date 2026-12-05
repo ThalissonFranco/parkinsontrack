@@ -31,6 +31,8 @@ python manage.py runserver
 
 No Linux ou Mac, para ativar o venv use `source venv/bin/activate`.
 
+Antes do `migrate`, copie o arquivo `.env.example` para `.env` e coloque uma SECRET_KEY nele. O `.env` não vai pro GitHub.
+
 O admin fica em http://127.0.0.1:8000/admin/
 
 ## Endpoints

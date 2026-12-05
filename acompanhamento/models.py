@@ -17,11 +17,17 @@ class Profissional(models.Model):
 
 
 class Paciente(models.Model):
+    SEXO_CHOICES = [
+        ('M', 'Masculino'),
+        ('F', 'Feminino'),
+        ('O', 'Outro'),
+    ]
+
     profissional = models.ForeignKey(Profissional, on_delete=models.PROTECT,
                                      related_name='pacientes')
     nome = models.CharField(max_length=120)
     data_nascimento = models.DateField()
-    sexo = models.CharField(max_length=1)
+    sexo = models.CharField(max_length=1, choices=SEXO_CHOICES)
     data_diagnostico = models.DateField()
     estagio_hy = models.PositiveSmallIntegerField(validators=ESTAGIO)
     observacoes = models.TextField(blank=True)

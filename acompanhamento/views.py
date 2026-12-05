@@ -1,8 +1,9 @@
 from rest_framework import viewsets
 from rest_framework.exceptions import PermissionDenied, ValidationError
-from rest_framework.permissions import IsAdminUser
+from rest_framework.permissions import IsAdminUser, IsAuthenticated
 
 from .models import Profissional, Paciente, Avaliacao
+from .permissions import IsDonoOuAdmin
 from .serializers import (ProfissionalSerializer, PacienteSerializer,
                           AvaliacaoSerializer)
 
@@ -15,6 +16,7 @@ class ProfissionalViewSet(viewsets.ModelViewSet):
 
 class PacienteViewSet(viewsets.ModelViewSet):
     serializer_class = PacienteSerializer
+    permission_classes = [IsAuthenticated, IsDonoOuAdmin]
 
     def get_queryset(self):
         user = self.request.user
@@ -40,6 +42,7 @@ class PacienteViewSet(viewsets.ModelViewSet):
 
 class AvaliacaoViewSet(viewsets.ModelViewSet):
     serializer_class = AvaliacaoSerializer
+    permission_classes = [IsAuthenticated, IsDonoOuAdmin]
 
     def get_queryset(self):
         user = self.request.user
